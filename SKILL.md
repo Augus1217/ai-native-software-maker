@@ -3,10 +3,10 @@ name: ai-native-software-maker
 name_zh: AI原生软件设计师
 name_en: AI-Native Software Designer
 displayName: AI原生软件设计师
-version: 1.2.0
-description: 端到端 AI 原生软件交付工作流。从用户场景挖掘真实需求，分析与用户讨论现有流程，把流程优化为 AI 原生形态，再据此编码并同步生成测试用例，完成基础通用软件测试，最后发布交付（默认本地运行并落盘交付文档包，需要在线链接时才发布为在线应用）。当用户描述业务/生活场景并想自动化或工具化、抱怨现有流程低效想改进、要求优化流程或让流程交给 AI 来做、或直接提出做一个小工具/小程序/内部系统/软件时使用。强调分阶段确认、AI 原生设计与测试发布闭环，禁止跳过需求与流程优化直接写代码；阶段 1 先把用户说的控件与格式主张转写成业务语义，默认按非专业使用者主动选对交互控件与组合方案；控件取值必须回流显示并通过行为级用例验证；阶段 4 先核对目标运行通道支持哪些控件交互并在该通道内实点，UAT 按验收人技术背景分两套口径（专业方要根因，非专业方只看能不能点通）。
-description_zh: 端到端 AI 原生软件交付工作流。从用户场景挖掘真实需求，分析与用户讨论现有流程，把流程优化为 AI 原生形态，再据此编码并同步生成测试用例，完成基础通用软件测试，最后发布交付（默认本地运行并落盘交付文档包，需要在线链接时才发布为在线应用）。当用户描述业务/生活场景并想自动化或工具化、抱怨现有流程低效想改进、要求优化流程或让流程交给 AI 来做、或直接提出做一个小工具/小程序/内部系统/软件时使用。强调分阶段确认、AI 原生设计与测试发布闭环，禁止跳过需求与流程优化直接写代码；阶段 1 先把用户说的控件与格式主张转写成业务语义，默认按非专业使用者主动选对交互控件与组合方案；控件取值必须回流显示并通过行为级用例验证；阶段 4 先核对目标运行通道支持哪些控件交互并在该通道内实点，UAT 按验收人技术背景分两套口径（专业方要根因，非专业方只看能不能点通）。
-description_en: End-to-end AI-native software delivery workflow with six gated stages, from requirement mining and AS-IS analysis to TO-BE redesign, coding with synchronized tests, testing, and release. Trigger when a user wants to automate a business or everyday scenario, complains about an inefficient process, asks to hand a process to AI, or requests a small tool, mini program, internal system, or software. Local execution with an on-disk delivery package is the default; publish online only for a requested shareable link. Enforce staged sign-off and never code before requirements are complete and the process is optimized. Stage 1 rewrites widget and format demands into business semantics and picks native controls for non-technical users; control values must flow back to the view and pass behavior-level tests.
+version: 1.3.0
+description: 端到端 AI 原生软件交付工作流。从用户场景挖掘真实需求，分析与用户讨论现有流程，把流程优化为 AI 原生形态，再据此编码并同步生成测试用例，完成基础通用软件测试，最后发布交付（默认本地运行并落盘交付文档包，需要在线链接时才发布为在线应用）。当用户描述业务/生活场景并想自动化或工具化、抱怨现有流程低效想改进、要求优化流程或让流程交给 AI 来做、或直接提出做一个小工具/小程序/内部系统/软件时使用。强调分阶段确认、AI 原生设计与测试发布闭环，禁止跳过需求与流程优化直接写代码；阶段 1 先把用户说的控件与格式主张转写成业务语义，默认按非专业使用者主动选对交互控件与组合方案；控件取值必须回流显示并通过行为级用例验证；阶段 4 先核对目标运行通道支持哪些控件交互并在该通道内实点，UAT 按验收人技术背景分两套口径（专业方要根因，非专业方只看能不能点通）。不适用于一次性数据处理脚本或存量系统的单点缺陷修复（见「适用场景与边界」）；小需求可走轻量模式，但验证底线不省。
+description_zh: 端到端 AI 原生软件交付工作流。从用户场景挖掘真实需求，分析与用户讨论现有流程，把流程优化为 AI 原生形态，再据此编码并同步生成测试用例，完成基础通用软件测试，最后发布交付（默认本地运行并落盘交付文档包，需要在线链接时才发布为在线应用）。当用户描述业务/生活场景并想自动化或工具化、抱怨现有流程低效想改进、要求优化流程或让流程交给 AI 来做、或直接提出做一个小工具/小程序/内部系统/软件时使用。强调分阶段确认、AI 原生设计与测试发布闭环，禁止跳过需求与流程优化直接写代码；阶段 1 先把用户说的控件与格式主张转写成业务语义，默认按非专业使用者主动选对交互控件与组合方案；控件取值必须回流显示并通过行为级用例验证；阶段 4 先核对目标运行通道支持哪些控件交互并在该通道内实点，UAT 按验收人技术背景分两套口径（专业方要根因，非专业方只看能不能点通）。不适用于一次性数据处理脚本或存量系统的单点缺陷修复（见「适用场景与边界」）；小需求可走轻量模式，但验证底线不省。
+description_en: End-to-end AI-native software delivery workflow with six gated stages, from requirement mining and AS-IS analysis to TO-BE redesign, coding with synchronized tests, testing, and release. Trigger when a user wants to automate a business or everyday scenario, complains about an inefficient process, asks to hand a process to AI, or requests a small tool, mini program, internal system, or software. Local execution with an on-disk delivery package is the default; publish online only for a requested shareable link. Enforce staged sign-off and never code before requirements are complete and the process is optimized. Stage 1 rewrites widget and format demands into business semantics and picks native controls for non-technical users; control values must flow back to the view and pass behavior-level tests. Not for one-off data scripts or single-point bug fixes (see "When to use and when not to"); small requests may take the lightweight mode without relaxing the verification floor.
 metadata:
   display_name: AI原生软件设计师
   display_description: 端到端 AI 原生软件交付六阶段工作流：需求挖掘、流程优化、编码、测试与发布，把业务或生活场景做成可用的小工具、内部系统或在线应用。
@@ -28,12 +28,31 @@ Turn a user's vague "I want to build X" or "my current process is a pain" into w
 
 > **Honesty principle**: never present something unverified as "tested." When the real environment is unavailable or the main flow has not been run on the user's side, mark it **unverified** — **never claim tests passed or that it is releasable**. Tell the user gently and in plain everyday language (no "smoke test / channel / mock / test case" jargon), and explain how they can check it themselves and what you will do if it fails.
 
-## When to use
+## When to use and when not to
+
+**Use it when:**
 
 - The user describes a business or life scenario and wants to automate or tool-ify it
 - The user complains the current process is tedious, inefficient, or error-prone and wants it improved
 - The user directly asks to "build a small tool / mini program / internal system / software"
-- Any development task that needs the full loop from requirements to release
+- Any development task that needs the full loop from requirements to release; small requests can take the **lightweight mode** below, but the verification floor is never lifted
+
+**Do not use it as-is (take a shorter path, or say so first):**
+
+- **One-off data processing / scripts** (summarise a sheet, batch rename): no UI, no long-lived users — write the script and run it; upgrade to this workflow only if the user wants to keep using it.
+- **Single-point bug fixes in an existing system**: reproduce, find the root cause, fix, regress — do not re-run requirement interviews or process optimisation (see the counter-example table below).
+- **Requirements fully fixed by a PRD / contract, implement to spec**: skip Stages 1–3 and start at Stage 4; the three hard gates — channel check, real-channel smoke, version chain — still apply.
+- **Pure documents, slides, copy, or design mock-ups**: not this workflow.
+- **Pure algorithms or libraries with no observable acceptance behaviour**: use a normal coding + testing flow when there is no real user and acceptance scenario.
+
+**Counter-examples (when the user says this, do not start the six stages blindly):**
+
+| What the user says | Why it does not fit | What to do |
+|---|---|---|
+| "The button on this page does nothing, fix it" | That is an existing-system fix, not new software; redoing interviews only delays the fix | Reproduce → find the root cause under the runtime-channel discipline → fix → re-test in the real channel; a second occurrence needs a root cause |
+| "Summarise this Excel sheet into one table by these rules" | A one-off task with no end user and no lasting deliverable | Write the script or the sheet formula, run it once, explain how to use it; upgrade to a tool only if it will be reused |
+| "Implement this PRD, don't change my design" | Requirements are fixed, Stages 1–3 add nothing; the hard gates still apply | Say you are starting at Stage 4; keep the channel check, real-channel smoke, Must 100%, and version chain; record design objections without changing requirements |
+| "Build an AI chat website / mini program", but cannot say who it is for or what problem it solves | Requirements are unformed; coding now guarantees rework | Do a Stage 1 interview (fewer than ten questions) first to pin down the user and the value, then choose full or lightweight mode |
 
 ## Workflow overview
 
@@ -53,6 +72,28 @@ Six stages. **You must confirm with the user at the end of every stage before mo
 > Who executes what: coding, test-script generation, and test runs in stages 4–5 are **automatically executed by the AI agent** — the user does not write code or run tests manually. The interviews in stages 1–3, the confirmation gate at every stage, UAT in stage 5, and the final acceptance in stage 6 must involve real people and cannot be done by the AI.
 
 > **No-duplicate output discipline**: a stage's output is written **once**. The confirmation gate presents that same output to the user for sign-off — **never write a second restatement of it**. When the user asks for revisions, output only what changed, not the whole text again; never post a draft and then a "final version" in the same turn.
+
+## Lightweight mode (fast path for small requests)
+
+Six stages are the default. When the request is small enough and the boundary clear enough, run the lightweight mode to compress interviews and paperwork — **but four floors are never lifted**.
+
+**When it may be used (all must hold; if any one is uncertain, use the full mode):**
+
+- A single requester who is also the only user and can accept on the spot;
+- A single function with a single entry point (one page or one script), no multi-role permissions;
+- No external accounts, payments, or real external systems (or read-only and local-only);
+- Requirements are already clear and need no multi-round interview; expected to finish in one delivery.
+
+**How it compresses:**
+
+1. Stages 1–3 merge into one **lightweight requirement sheet**, confirmed once (no more than 5 questions): what to build / for whom / what counts as done / what is out of scope / the process in one line (AS-IS → TO-BE). After the user says "yes", go straight to coding.
+2. Stage 4 is **not** compressed: control selection, value flow-back, and runtime-channel check (both check tables whenever there is a UI).
+3. Stage 5 verification is **not** compressed: unit tests, critical paths, **real-channel smoke**, and Must requirements 100% evidenced; UAT may be the requester clicking through the checklist themselves with the reviewer and result recorded (the AI never signs off), and the tiered criteria still apply.
+4. Stage 6 shrinks to: start command + usage guide (how to use, how to confirm the version, where to look when something fails) + the three version and artifact consistency items; the doc pack may be one merged file.
+
+**Never omitted (red lines)**: honesty principle, control selection and value flow-back (when there is a UI), runtime-channel check (when there is a UI or system calls), real-channel smoke, Must requirements 100% evidenced, one delivery package carrying a version. **Never skip real-environment verification or claim tests passed because the request is "lightweight".**
+
+**Escalate back to the full mode** the moment any of these appears: users grow from one to several; login, permissions, payment, or multiple data tables are needed; an external account or system command is required and the real environment is unavailable; the requirements turn out unclear halfway; the same defect appears a second time.
 
 ## Stage 1: Requirements
 
@@ -131,7 +172,7 @@ How it executes: coding, test-case writing, and happy-path runs are all done aut
 5. The conclusion must not stop at "the platform's native controls are all supported, so there is no gap" — give conclusions for both the control interaction table and the runtime-constraint table, and attach at least one real command output or measured record (including raw samples in the target system language and encoding, with CJK wide characters and column alignment). Platform docs alone or a clean compile is not a completed check.
 6. When a channel genuinely cannot be verified (e.g. an un-logged-in preview environment, no real device available), state in the delivery notes "this channel is unverifiable; verify in channel X" — never assume it works. Conclusions about "whether it works in the real environment" follow the Stage 5 real-channel smoke gate, and **never claim tests passed**.
 
-**Order of handling when something is "not clickable"**: check the channel support list and renderer implementation → build the interaction from basic components, or switch to a channel that can be verified (IDE simulator / real device) → only then suspect business code. Discriminating signal and the three root-cause layers (wrong basis for selection / wrong way to verify / wrong order of attribution) are in the case notes in `references/ui-control-selection.md`.
+**Order of handling when something is "not clickable"**: check the channel support list and renderer implementation → build the interaction from basic components, or switch to a channel that can be verified (IDE simulator / real device) → only then suspect business code. Discriminating signal and the three root-cause layers (wrong basis for selection / wrong way to verify / wrong order of attribution) are in the case notes in `references/ui-control-selection.md`. When a **similar problem keeps coming back in Stages 4–6** (fixed three times and still there, tests all green yet the user cannot use it, the same symptom a second time), match it against the failure-pattern cards in `references/failure-patterns.md` first, then act under the matching discipline.
 
 **How:**
 
@@ -199,4 +240,5 @@ Output: release artifact (locally runnable / deploy package / online link) + on-
 - `references/ui-control-selection.md` — control-selection decision table, templates for the two runtime-channel check tables, value-flow-back breakpoints, 15 anti-patterns, the Stage 4 self-check list, and case notes
 - `references/test-case-template.md` — value-flow-back specialty (§3.1), channel click-through specialty (§3.2), **real-channel smoke specialty (§3.3)**, the **UAT checklists tiered by technical background (§5)**, defect record and closing rules, comprehensive test report template and example
 - `references/release-checklist.md` — pre-release checklist, version and artifact consistency check, release method comparison, post-release smoke, delivery doc pack templates
+- `references/failure-patterns.md` — failure-pattern library (FP-01–FP-12: symptom / common misjudgement / real root cause / early signal / correct handling / owning discipline, sourced from real rework records)
 - `prompts/` — standalone condensed versions for chat environments that cannot read this directory (Doubao / Qwen / local agent); rules share the same source, this file prevails on conflict

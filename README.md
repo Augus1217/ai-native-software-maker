@@ -22,6 +22,9 @@ Turns a vague "I want to build X" or "my current process is a pain" into working
 ## Key features
 
 - Six-stage delivery workflow: requirements → current process → AI-native process → code & cases → testing → release, with a confirmation gate at every stage
+- When to use and when not to: non-applicable cases called out (one-off data scripts, single-point bug fixes in an existing system, fixed PRDs, pure documents) with a counter-example table
+- Lightweight mode for small requests: Stages 1–3 merge into one lightweight requirement sheet confirmed once; the control, real-verification, and version floors stay
+- Failure-pattern library (FP-01–FP-12): real rework patterns — symptom, common misjudgement, root cause, early signal, handling — to match against when the same problem keeps coming back
 - Interview and requirements method: four-step interview funnel, three fake-requirement tests, audience-specific interview strategies, a user persona carried through to implementation
 - Requirements written in business semantics only: control and format wording from the user is an implementation claim, stripped and recorded in Stage 1; the AI decides the control form in Stage 4
 - Control discipline for non-technical users: choose controls and combinations right in the first version, make values flow back to the display and save correctly, verify with behavior-level cases
@@ -45,7 +48,10 @@ AI-Native-Software-Maker/
 │   ├── ai-native-principles.md  # AI-native process optimization principles
 │   ├── ui-control-selection.md  # Control selection, value-flow-back, runtime-channel check (control interaction + runtime constraints), anti-patterns, coding self-check list
 │   ├── test-case-template.md    # Test cases (incl. channel click-through and real-channel smoke specialties), tiered UAT checklist, defect record template
-│   └── release-checklist.md     # Release checklist and delivery doc pack template
+│   ├── release-checklist.md     # Release checklist and delivery doc pack template
+│   └── failure-patterns.md      # Failure-pattern library (FP-01–FP-12) from real rework records
+├── scripts/
+│   └── check_skill.py           # Self-test baseline + prompt consistency checker (repo only; not inside install bundles)
 ├── prompts/
 │   ├── doubao-prompt.md         # Chat-environment edition — for Doubao's "New Chat" mode (新对话) / agents without skill upload (the "New Work Task" mode can upload the skill, see Method 2)
 │   ├── qwen-prompt.md           # Chat-environment edition — paste into Qwen Office (no local execution assumed)
@@ -64,6 +70,8 @@ AI-Native-Software-Maker/
 | 5. Software testing | Auto-run tests + real-channel smoke + coverage gate + value-flow-back verification + channel click-through + tiered UAT + defect loop | Comprehensive test report (metrics + smoke evidence + root causes) |
 | 6. Publish & deliver | Local delivery (default) / deployment / online app | Release artifact + delivery doc pack (on disk) |
 
+For a small request that meets all four conditions (one requester who is also the only user, one function, no external accounts or payments, requirements already clear), the **lightweight mode** merges Stages 1–3 into one lightweight requirement sheet confirmed once; Stage 4–6 verification floors are never lifted.
+
 ## Single source of truth for rules (since v1.2.0)
 
 Each rule is written once. To change a rule, edit only its source, then check that the references still hold:
@@ -75,9 +83,11 @@ Each rule is written once. To change a rule, edit only its source, then check th
 | Chat-environment condensed editions | `prompts/*.md` | Standalone paste-ables for environments without a skill directory; rules share the same source as `SKILL.md`, which prevails on conflict; the Iron rules section is only a rule index |
 | Capability description | `README.md`, expert description | Describes capabilities only; defines no rules |
 
+The repository also ships a zero-dependency maintenance script, `scripts/check_skill.py` (not included in install bundles). Run `python3 scripts/check_skill.py` after changing a rule: it verifies the version fields, the six stages and named disciplines, that every `references/` file is listed, that the three prompts' iron rules agree and cover every rule anchor, README / CHANGELOG / expert-pack versions, installed copies, and packaged artifacts. Use `--only prompts` for prompt consistency alone (S-06).
+
 ## Compatibility & triggers
 
-Two delivery forms, chosen by what the tool can actually read. **If the tool can read a `SKILL.md` directory, install the folder — do not paste a prompt.** The folder loads progressively (`description` → `SKILL.md` → only the reference files actually referenced), so you keep all six reference documents instead of a condensed summary.
+Two delivery forms, chosen by what the tool can actually read. **If the tool can read a `SKILL.md` directory, install the folder — do not paste a prompt.** The folder loads progressively (`description` → `SKILL.md` → only the reference files actually referenced), so you keep all seven reference documents instead of a condensed summary.
 
 ### Skills-capable tools — install the folder
 
@@ -122,7 +132,7 @@ You can also import the `.skill` bundle with one click.
 
 ### Method 2: import into Doubao
 
-**Doubao's "New Work Task" mode (新工作任务) supports uploading a skill package — prefer that**, because `SKILL.md` and all six `references/` files take effect together:
+**Doubao's "New Work Task" mode (新工作任务) supports uploading a skill package — prefer that**, because `SKILL.md` and all seven `references/` files take effect together:
 
 1. Open the Doubao desktop app and switch to the **新工作任务** ("New Work Task") mode (the standalone Doubao Work client opens in this mode).
 2. Open the Skills entry → **+ Add** → **Upload skill**.
@@ -170,7 +180,7 @@ Trae offers three import paths, and **they are not equivalent**:
    zip -r ai-native-software-maker.zip ai-native-software-maker
    ```
 2. **Copy into the skills directory.** Project: `.trae/skills/`; global: `~/.trae-cn/skills` (Windows: `%userprofile%/.trae-cn/skills`).
-3. **Avoid the three-field form.** Trae's Create Skill panel only accepts name / description / instructions. Pasting `SKILL.md` there silently drops all six reference files, leaving a great workflow with none of its supporting method.
+3. **Avoid the three-field form.** Trae's Create Skill panel only accepts name / description / instructions. Pasting `SKILL.md` there silently drops all seven reference files, leaving a great workflow with none of its supporting method.
 
 ## Upload to GitHub
 
@@ -185,7 +195,7 @@ git push -u origin main
 
 ## Changelog
 
-Current version: **v1.2.0**. See [CHANGELOG.md](CHANGELOG.md) for what each release contains.
+Current version: **v1.3.0**. See [CHANGELOG.md](CHANGELOG.md) for what each release contains.
 
 ## License
 

@@ -5,6 +5,24 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.3.0] - 2026-12-31
+
+Trigger boundaries, a lightweight fast path, a failure-pattern library, and a self-test baseline (S-01, S-03, S-04, S-05, S-06).
+
+### Added
+
+- **Scope boundary and counter-examples (S-04).** "When to use" becomes "When to use and when not to": one-off data scripts, single-point bug fixes in an existing system, fixed PRDs, and pure documents are named as non-applicable, with a counter-example table saying what to do instead. The frontmatter description carries the boundary so the skill stops firing where it does not fit.
+- **Lightweight mode (S-05).** For a small request meeting all four conditions (single requester who is also the only user, single function, no external accounts or payments, requirements already clear), Stages 1–3 merge into one lightweight requirement sheet confirmed once. The Stage 4–6 floors are not lifted: control selection, value flow-back, runtime-channel check, real-channel smoke, Must 100% evidenced, and one versioned delivery package stay; the triggers to escalate back to the full mode are listed.
+- **Failure-pattern library (S-03).** New `references/failure-patterns.md` holds 12 cards (FP-01–FP-12) distilled from real rework records: duplicate stage output, controls not clickable, green static assertions, value not flowing back, mock-only tests passing while real output misparses, traceability citing non-existent tests, UI-thread freezes, keychain/permission failures after re-signing, broken version chains, wrong attribution order, stale docs, and trading a technical limitation for a pass. Stages 4–6 point to it when the same symptom keeps returning.
+- **Self-test baseline and prompt consistency checker (S-01 + S-06).** New zero-dependency `scripts/check_skill.py` with 13 checks: frontmatter fields and version; six stages and named disciplines; references inventory and listing; prompt iron rules present and numbered; iron rules identical across the three platforms except 5/6/10; rule-anchor coverage in every prompt; ZH/EN prompt parity; README version and single-source table; CHANGELOG entry; expert pack and marketplace versions; installed copies; packaged artifacts; and Markdown hygiene. `--only prompts` runs the S-06 prompt consistency checks alone.
+- Iron rule 16 added to all six prompts (lightweight mode only when all four conditions hold; the control, verification, and version floors stay).
+- README (both languages) documents the boundary, the lightweight mode, the failure-pattern library, and the check script.
+
+### Changed
+
+- Frontmatter `description` / `description_zh` / `description_en` in both `SKILL.md` files state the "not for one-off scripts or single-point fixes" boundary.
+- `version` bumped to **1.3.0**.
+
 ## [1.2.0] - 2026-12-30
 
 Rule deduplication and a single source of truth (S-02). No behavior change intended: every rule that existed in 1.1.0 is still in force, but each is now written once in its owning file.
