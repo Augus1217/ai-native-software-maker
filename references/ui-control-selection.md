@@ -2,13 +2,7 @@
 
 Used in Stage 1 (record the user persona), Stage 3 (turn it into interaction constraints), Stage 4 (choose controls and implement pages), Stage 5 (system-test walkthrough), and Stage 6 (write the usage guide).
 
-## Why this guide exists
-
-The requester and the end user are usually not software professionals: they can't name things like "date picker" or "combination control," they can't judge which interaction is better, and they can often only say afterwards "this part is awkward." So controls and interaction forms are the AI's professional responsibility and must be chosen right in the first version, not fixed after the user names the right control. The skill's existing audience-specific interview strategy (`interview-design.md`) only covers "how to ask"; this guide fills in "how to implement." Paired with it is Stage 1's **business-semantics rewriting**: control names in the user's words are implementation claims and must be stripped first, never used as a basis for choosing controls (see `interview-design.md`).
-
-**Default assumption**: until the user says otherwise, always design and choose controls for "non-technical, first-time use, no training, possibly elderly users."
-
-**Boundary with business decisions**: control form, combination solutions, defaults, validation timing, error-message wording, font size and tap area, and step breakdown are decided by the AI; business rules, value ranges, and who may do what still need user confirmation. When unsure, offer 2–3 options described in plain language for easy comparison and let the user pick — don't ask "which control do you want," and don't expect the user to name a control.
+> **Rules are in SKILL.md**: the control-selection discipline, value-flow-back discipline, and runtime-channel discipline are defined in Stage 4 of `SKILL.md` and are not repeated here. This file only provides the decision table, templates for the two check tables, breakpoints and fixes, anti-patterns, the self-check list, and case notes. The examples and cases are execution references, not extra rules.
 
 ## Control-selection decision table
 
@@ -27,11 +21,9 @@ The requester and the end user are usually not software professionals: they can'
 
 **Platform differences**: confirm the target platform first (mini program / Web / desktop / CLI), then check that platform's native controls; don't hard-apply one platform's writing to another. When the platform has no single date-time control, use a combination, not a text box.
 
-## Runtime-channel capability check (Stage 4 pre-gate)
+## Runtime-channel capability check tables (Stage 4 pre-gate template)
 
-**The rule**: whether a control is usable depends on whether the **runtime channel the user actually uses** implements its interaction — not on whether the platform docs list the control. "The native platform has this control" and "the channel on the user's side can click it" are two different things.
-
-**The check table comes in two parts — produce them before coding and write them to disk with the code.** Checking "can the control be clicked" is not enough: runtime constraints (threading, permissions, signing, system-command output, dependency versions) also make a feature fail again and again on the user's side.
+> When to check, what to cover, how to write the conclusion, and what to do when a channel cannot be verified are rules in Stage 4 "Runtime-channel discipline" of SKILL.md. This section only gives the templates for the two tables and the basis for filling them in; **produce them before coding and write them to disk with the code**.
 
 **Table A: Control interaction table**
 
@@ -51,15 +43,7 @@ The requester and the end user are usually not software professionals: they can'
 | Real output of external commands or system APIs | **Capture the real output verbatim** in the target system language and encoding (CJK wide characters, column alignment, multi-space, line breaks); write the parser against this real sample and keep the sample file | ... | evidence/cmd-sample.txt | Raw sample |
 | Dependency reachability & target-environment version matrix | Whether dependencies are reachable on the target machine (network, system commands, runtime versions), OS version and architecture, language / locale | ... | Measured | Measured |
 
-**Conclusion requirement**: the conclusion must **not stop at "the platform's native controls are all supported, so there is no gap"**. Give conclusions for both Table A and Table B and **attach at least one real command output or measured record**; platform docs alone or a clean compile is not a completed check.
-
-**When the channel doesn't support it**: prefer building it from basic components (`view` + `bindtap` + `wx:for` + selected-state styling), not swapping among sibling control forms (date → time → selector). Changing form doesn't change channel capability; it only drags the same symptom into a second and third rework.
-
 **Where the check basis comes from**: the channel's renderer / transpiler implementation (the per-component handling branch and degradation notice in its source), official capability notes, and one actual click-through in that channel. When they conflict, the click-through wins.
-
-**Click-through discipline**: before delivery, click through each control in the target channel — open → select → display immediately → save → echo on edit. **All-green static assertions and all-green pure-logic cases do not equal interactive.**
-
-**When it can't be verified**: state "this channel is unverifiable; verify in channel X"; never assume it works. Runtime constraints that were not verified are also marked "unverified" and follow the Stage 5 real-channel smoke gate — **never written as pass**.
 
 **Why runtime constraints must be listed separately (from a real rework record)**: in a desktop-client project the check table only said "native controls are all supported, system commands exist" and concluded "no channel gap." Yet every real failure was a runtime one — a long system command called synchronously on the main thread froze the UI; `smbutil view`'s aligned output under a Chinese locale glued an extra word into the share name; credentials were unreadable from the keychain after re-signing; the file picker never handled security-scoped access. None of these is "picked the wrong control" — they are runtime constraints that were never checked or run in the real channel.
 
@@ -81,9 +65,9 @@ The requester and the end user are usually not software professionals: they can'
 14. Parsing system-command output against a hand-written sample, never capturing a real sample in the target language / encoding (CJK wide characters, multi-space, column alignment glue extra columns into fields — invisible in the sample).
 15. Two copies of the same deliverable (build-script artifact + hand-copied signed version) with no version visible in the app, so nobody can tell which build the user has; key errors rewritten into business phrasing or swallowed by empty catch, leaving no raw error to diagnose.
 
-## Control value-flow-back: the loop from selection to store (Stage 4 required, Stage 5 must verify)
+## Control value-flow-back: the loop from selection to store (breakpoints and fixes)
 
-**The criteria**: after the user selects, the UI **immediately** shows the chosen value; closing and reopening doesn't lose it; editing an existing record echoes it; saving stores the correct data; no hand-typed format needed anywhere. Missing any one of the five counts as a defect, even if the control itself was chosen right.
+> The rule is in Stage 4 "Value-flow-back discipline" of SKILL.md. This section gives the four common breakpoints, platform notes, testability requirements, and test stance.
 
 **Four common breakpoints**:
 
@@ -131,16 +115,6 @@ The requester and the end user are usually not software professionals: they can'
 - [ ] Both permission-denied and permission-allowed paths were walked; credentials / login state still work after reopening or repackaging (if persistence is promised)
 - [ ] Real system-command output was captured in the target language / encoding and the parser was written against that sample, not a hand-written one
 - [ ] The check-table conclusion attaches at least one real command output or measured record, not just "the native controls are all supported"
-
-## Connection to the six stages
-
-| Stage | Action |
-|-------|--------|
-| 1 Requirements | Record the user persona; **rewrite control and format claims in the user's words into business semantics**, record stripped items (implementation-claim stripping record); the requirement list contains no control names |
-| 3 Process optimization | Write the persona into an **interaction-constraint list** and confirm it with the TO-BE; don't write unverifiable phrases like "make the UI simple" |
-| 4 Coding | First do the runtime-channel capability check and write both tables to disk (control interaction + runtime constraints), then choose controls per this guide and go through the self-check list; upstream control names are not a basis for selection; verify the "select → display → save" loop and extract it into testable pure logic; click through each control in the target channel; control choice doesn't need user approval, business rules still need confirmation |
-| 5 Software testing | System tests add a "non-technical usability walkthrough," done in the channel the user actually uses; verify each control: select → UI updates immediately → reopen doesn't lose → edit echoes → save to store; behavior-level cases required, static assertions don't pass; UAT uses two sets of criteria by technical background (technical reviewers get root causes, non-technical reviewers only check whether it's clickable) |
-| 6 Publish & deliver | The usage guide describes operations step by step, not control terminology; smoke verification includes "the main flow completes with no jargon" |
 
 ## Case (where this guide came from)
 

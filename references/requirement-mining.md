@@ -2,7 +2,7 @@
 
 Used in Stage 1, alongside `interview-design.md` (interview methodology and fake-requirement identification). This file provides concrete questioning tools and record templates.
 
-> Division of labor: `interview-design.md` covers "how to talk" (interview funnel, audience strategies, fake-requirement identification); this file covers "what to ask with and how to record" (questioning frameworks + output templates).
+> Division: `interview-design.md` covers "how to talk" (interview funnel, audience strategies, fake-requirement identification); this file covers "what to ask with and how to record" (questioning tools + output templates + truthfulness rules for the RTM).
 
 ## 5W1H questioning framework
 
@@ -102,4 +102,4 @@ Keeps every requirement traceable — and keeps the **verification conclusion tr
 - Won't do this round:
 ```
 
-**Gate**: the sheet above is the Stage 1 output — write it once, present it as-is, and enter Stage 2 only after "yes, exactly that." **Never write a second restatement.**
+**Gate**: the sheet above is the Stage 1 output — output only this one; confirmation follows the Stage 1 confirmation gate in SKILL.md (present it as-is and ask the user to confirm; never restate it separately or paste the whole text again), and Stage 2 starts only after confirmation.

@@ -8,7 +8,7 @@ The delivery methodology common among international consulting firms splits soft
 
 This skill's interview design borrows three points:
 
-1. **Staged + confirmation gates**: the interview runs in rounds; at the end of each round restate only what is new or changed and confirm, without re-pasting the whole list, and never skip a stage.
+1. **Staged + confirmation gates**: the interview runs in rounds with a small confirmation after each round and never skips a step; for confirmation wording see the Stage 1 gate and the "no-duplicate output discipline" in SKILL.md.
 2. **Value-oriented (business case)**: ask "what value to achieve" before "what features to have."
 3. **Traceable requirements (RTM)**: every requirement can say "who raised it, which scenario, what value."
 
@@ -16,7 +16,7 @@ It also borrows the **diverge → converge** rhythm of design-thinking workshops
 
 ## Four-step interview funnel (diverge → converge)
 
-Proceed in order; at the end of each step confirm only what is new or changed in this step, without re-pasting the whole list.
+Proceed in order; do a small confirmation at the end of each step.
 
 ### Step 1: empathize with the current state (diverge · listen)
 Goal: let the user tell, in their own words, "how it's done now / what they want to do."
@@ -73,6 +73,8 @@ Goal: nail down the boundaries with a user-story map / prototype playback.
 > Note: "solution as need" does not mean dropping the whole item. What the user says is an implementation claim, but there is usually a real business goal behind it — rewrite it per the next section instead of discarding it.
 
 ## Implementation claim → business semantics rewriting (required in Stage 1)
+
+> The rule is in Stage 1 "Requirements wording discipline" of SKILL.md. This section provides the criteria, rewriting formula, examples, and recording requirements.
 
 **Why**: the user is not a software professional and often states the "interface they imagine" as the requirement ("fill several times in a text box," "write it in the format `2026-12-12 14:00 16:00`," "add a dropdown"). These are **implementation claims**, not requirements; writing them into the requirement list as-is carries them into the TO-BE design and hard-codes the wrong control into the code. And because the user usually can't name the correct control, such claims are very likely wrong to begin with.
 
@@ -151,16 +153,15 @@ The persona must separately record technical background, because it decides how 
 
 - When unsure, treat as **non-technical**.
 - With multiple user types in one project, run both checklists separately — not just one, and don't hold non-technical users to the technical criteria.
-- For technical users: give the root cause when a similar defect appears a second time, don't just say "fixed."
-- For non-technical users: **never trade a technical boundary for a passing acceptance** (e.g. "this is a static-version limitation" is not a reason for "unclickable still passes").
+- For the checklists, root-cause requirements, and recording rules under both tracks, see `test-case-template.md` §5.
 
 ## General interview principles
 
-1. Listen first, ask later; restate only what is new or changed in this round; don't rush to give solutions.
+1. Listen first, ask later; don't rush to give solutions.
 2. Use the user's own language; don't introduce jargon.
 3. Focus on one topic at a time; avoid jumping around.
 4. Record the original wording and your understanding separately.
-5. At the end of each round restate the changes and confirm; continue only after "yes." Do not re-paste the whole list.
+5. At the end of each round restate only what is new or changed and confirm; continue only after "yes." Do not re-paste the whole list.
 
 ## Interview output → handoff to the next stage
 

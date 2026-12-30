@@ -21,23 +21,18 @@ Turns a vague "I want to build X" or "my current process is a pain" into working
 
 ## Key features
 
-- A six-stage delivery workflow with user confirmation at the end of every stage (staged confirmation)
-- Careful interview design: a four-step interview funnel + fake-requirement identification (cost / scenario / value tests)
-- Audience-specific interview strategies + a user persona that carries all the way to implementation: children, teenagers, non-technical adults, the elderly
-- Control-selection discipline for non-technical users: pick the right native control or combination in the first version, don't make users hand-type structured data, don't expect users to name controls
-- Value-flow-back discipline: valid initial values, display refreshes on selection, edit echoes original values, defaults don't fake a selected value; extracted into a pure logic module verified with behavior-level cases, not static assertions or waiting for user feedback
-- Runtime-channel discipline: first check which control interactions the channel the user actually uses supports, then choose controls; build from basic components when the channel doesn't support them, don't keep swapping among sibling control forms; actually click through each control in that channel before delivery and write **two check tables** to disk — the control interaction table plus the **runtime-constraint table** (threading & blocking, permissions & system resources, signing & distribution, real system-command output, dependency & version matrix), with a measured record or raw sample attached
-- Real-channel smoke gate: all-green unit tests and mocks don't count as tested; every user-visible main flow must run once in the real environment with raw output kept; when the real environment is unavailable, mark it "unverified", never claim tests passed or releasable, and tell the user gently in plain language
-- Honesty principle: never present something unverified as "tested"; no "smoke test / channel / mock" jargon for non-technical users — just "I can't verify this one for you and can't promise it will work; here is how you can check"
-- Traceability authenticity: every Must requirement in the traceability matrix points to a real existing case ID / smoke ID / UAT item and evidence location; verification coverage must be 100%; items without evidence are moved out of scope and the user is told
-- Artifact version chain & diagnostics: version number agrees everywhere, one build script produces and auto-signs the one and only delivery package, version and build time visible in the app or package, key failures keep the raw error (secrets redacted) in a log — no swallowed errors, no rewritten originals
-- UAT tiered by technical background: technical users get root causes for repeat defects (symptom / cause / impact / regression evidence); non-technical users only check "everything is clickable and the flow completes," with no technical concepts like static version or cloud hosting used to explain or trade for a pass
-- Requirements written in business semantics only: Stage 1 rewrites implementation claims like "text box" or "fill in this format" into business semantics, records the original wording and the reason into an "implementation-claim stripping record," and leaves the control form to Stage 4 for the AI to decide
-- AI-native process optimization principles and anti-patterns
-- Code and test cases written in sync, a five-layer test system (unit + coverage / lightweight integration / system / regression / UAT) + a comprehensive test-metrics report
-- Stages 4–5 coded and tested automatically by the AI agent, with test scripts written to disk and repeatable; humans keep only the confirmation gates and UAT
-- Stage 6 defaults to local delivery and generates an on-disk delivery doc pack (usage guide / deployment & environment / test report / requirement list archive)
-- Borrows from international consulting firms' delivery methodology: staged confirmation gates, business use cases, requirements traceability matrix
+- Six-stage delivery workflow: requirements → current process → AI-native process → code & cases → testing → release, with a confirmation gate at every stage
+- Interview and requirements method: four-step interview funnel, three fake-requirement tests, audience-specific interview strategies, a user persona carried through to implementation
+- Requirements written in business semantics only: control and format wording from the user is an implementation claim, stripped and recorded in Stage 1; the AI decides the control form in Stage 4
+- Control discipline for non-technical users: choose controls and combinations right in the first version, make values flow back to the display and save correctly, verify with behavior-level cases
+- Runtime-channel check: before coding, check which control interactions and runtime constraints the user's actual channel supports; click through every control in that channel; write the check tables to disk with the code
+- Real-channel smoke gate: running in the real environment is what counts as tested; every main flow keeps raw evidence; anything unverified is marked "unverified" and never claimed as passing
+- Honest and gentle wording: no jargon for non-technical users — just "I can't verify this one for you; here is how you can check"
+- Traceability authenticity: every Must requirement points to a real existing case / smoke / UAT record; verification coverage must be 100%
+- UAT tiered by technical background: technical reviewers get root causes, non-technical reviewers only check "everything clickable, flow completes"; no technical boundary traded for a pass
+- Artifact version chain and diagnostics: version agrees everywhere, one delivery package, raw failures kept in a log
+- Testing and delivery: code and cases in sync, five-layer testing with a metrics report, local delivery by default with an on-disk doc pack
+- Borrows from international consulting firms' delivery methodology: staged confirmation, business cases, requirements traceability matrix
 
 ## Directory structure
 
@@ -68,6 +63,17 @@ AI-Native-Software-Maker/
 | 4. Code & test cases | Implement + write tests in sync + control & value-flow-back self-check + runtime-channel check and click-through | Code + test cases + channel check table |
 | 5. Software testing | Auto-run tests + real-channel smoke + coverage gate + value-flow-back verification + channel click-through + tiered UAT + defect loop | Comprehensive test report (metrics + smoke evidence + root causes) |
 | 6. Publish & deliver | Local delivery (default) / deployment / online app | Release artifact + delivery doc pack (on disk) |
+
+## Single source of truth for rules (since v1.2.0)
+
+Each rule is written once. To change a rule, edit only its source, then check that the references still hold:
+
+| Content | Location | Role |
+|---|---|---|
+| Rules, disciplines, gates | `SKILL.md` stages | **Single source of truth**: what must be done and what is forbidden is defined once, here |
+| Templates / tables / checklists / cases | `references/*.md` | Execution material only; no rule text restated; points back to the matching stage in `SKILL.md` |
+| Chat-environment condensed editions | `prompts/*.md` | Standalone paste-ables for environments without a skill directory; rules share the same source as `SKILL.md`, which prevails on conflict; the Iron rules section is only a rule index |
+| Capability description | `README.md`, expert description | Describes capabilities only; defines no rules |
 
 ## Compatibility & triggers
 
@@ -179,7 +185,7 @@ git push -u origin main
 
 ## Changelog
 
-Current version: **v1.1.0**. See [CHANGELOG.md](CHANGELOG.md) for what each release contains.
+Current version: **v1.2.0**. See [CHANGELOG.md](CHANGELOG.md) for what each release contains.
 
 ## License
 

@@ -5,6 +5,19 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.0] - 2026-12-30
+
+Rule deduplication and a single source of truth (S-02). No behavior change intended: every rule that existed in 1.1.0 is still in force, but each is now written once in its owning file.
+
+### Changed
+
+- **Rules live only in `SKILL.md`.** A "File roles (single source of truth)" note at the top states that `SKILL.md` is the only place where rules, disciplines, and gates are defined; `references/` only provides decision tables, check tables, templates, checklists, and case notes and points back to the matching stage in `SKILL.md`; `prompts/` are standalone condensed editions that defer to `SKILL.md`; README and the expert description define no rules.
+- **`references/` trimmed of restated rules.** `ui-control-selection.md` drops the "why this guide exists" rationale, the duplicated default-assumption / boundary paragraphs, the rule-style paragraphs around the check tables, the value-flow-back criteria paragraph, and the "Connection to the six stages" table (keeping the decision table, both check-table templates, breakpoint table, anti-patterns, self-check list, and case notes). `test-case-template.md` drops duplicated rule paragraphs in §3.1–§3.3 and the report gate paragraph, and removes value-flow-back rows from §3.2 that duplicated §3.1; coverage numbers now point to Stage 5 of `SKILL.md`. `release-checklist.md`, `requirement-mining.md`, and `interview-design.md` replace restated rules and gates with pointers to the owning stage.
+- **`SKILL.md` de-duplicated internally.** The three-layer root-cause block, the duplicated UAT two-track bullets (now owned by `test-case-template.md` §5), the duplicated delivery doc pack list (owned by `release-checklist.md`), the repeated RTM truthfulness list (owned by `requirement-mining.md`), and repeated gate wording are reduced to one-line rules plus references. Stage 4/5/6 gates keep every check item; only the repeated explanation was removed.
+- **Prompts.** The Iron rules section in all three prompts is now a one-line-per-rule index pointing to the stage section where the full text lives, instead of restating the same rules; the duplicated value-flow-back chain in the Stage 5 paragraph is reduced to a pointer. Each prompt now declares itself a standalone condensed edition subordinate to `SKILL.md`.
+- **README and expert prompt.** The feature list (both languages) and the expert agent prompt are shortened to capability descriptions; a "Single source of truth for rules" table is added to the README.
+- `version` in `SKILL.md` frontmatter bumped to **1.2.0**.
+
 ## [1.1.0] - 2026-12-30
 
 Hardening the "done" gates after a real UAT failure loop: the software passed unit tests while real-usage bugs kept coming back. Four changes make "passed" mean something that can be verified, and three of them hinge on honesty toward non-technical users.

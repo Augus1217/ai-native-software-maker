@@ -1,6 +1,8 @@
 # Release checklist & delivery doc pack template
 
-Used in Stage 6 "publish & deliver": pre-release checks, choosing the release method, post-release verification, and doc delivery. The default exit is local run (local delivery, no public internet).
+Used in Stage 6 "publish & deliver": pre-release checks, version and artifact consistency, release method, post-release verification, and doc pack templates.
+
+> **Rules are in SKILL.md**: the release requirements and confirmation gate are defined in Stage 6 of `SKILL.md`; this file only provides checklists, the consistency table, and templates, and does not restate rules.
 
 ## Pre-release checklist
 
@@ -53,7 +55,7 @@ After release, walk at least the critical path once and confirm:
 
 ## Delivery doc pack (must be on disk, delivered with the release artifact)
 
-Not just a paragraph in chat. Write at least these 4 files to disk, in the same directory as the release artifact (e.g. `docs/`); after code or process changes, update the docs before delivery.
+Not just a paragraph in chat. Write at least these 4 files to disk, in the same directory as the release artifact (e.g. `docs/`); after code or process changes, update the docs before delivery as Stage 6 of SKILL.md requires.
 
 | File | Audience | Must contain |
 |------|----------|--------------|
@@ -96,4 +98,6 @@ Directly archive the Stage 5 comprehensive test report, Stage 1's requirement li
 
 **On-disk verification**: before delivery, actually execute the start / test commands in the docs one by one and confirm the user can operate by following the guide; if the docs don't match the actual artifact, the gate is not passed.
 
-**Gate**: the version number agrees everywhere, the delivery package is unique and carries a version and build time, and key failures keep the raw error in a log (any of the three missing blocks delivery); the task is done only when the user confirms "it works and they know how to use it," and the delivery doc pack is on disk and consistent with the actual artifact.
+**Gate**: follow the Stage 6 confirmation gate in SKILL.md; in addition, delivery does not pass if the commands in the docs fail to execute or the docs do not match the actual artifact.
+
+> Note: the rows "Interaction", "Runtime channel", "Requirements", "Evidence", "Version", and "Diagnostics" correspond to the Stage 4/5/6 disciplines in SKILL.md and the record templates in `ui-control-selection.md` / `requirement-mining.md` / `test-case-template.md`; fill the table against those records.

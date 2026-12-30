@@ -2,6 +2,8 @@
 
 Used in Stage 4 (turn test cases into repeatable automated scripts) and Stage 5 (auto-run tests, record defects, summarize metrics).
 
+> **Rules are in SKILL.md**: the coverage gate, real-channel smoke discipline, tiered UAT criteria, defect loop, and stage gate are defined in Stage 5 of `SKILL.md` and are not repeated here. This file only provides the test-layer notes, the required assertions for each specialty, record templates, and examples.
+
 ## Test layers (agile small-version fast iteration)
 
 Proceed in five layers, each with a different purpose, together satisfying "small-version fast iteration" quality assurance:
@@ -22,7 +24,7 @@ Proceed in five layers, each with a different purpose, together satisfying "smal
 
 - Cover key functions/modules: happy paths, boundary values, invalid inputs, key business rules.
 - Run coverage: look at both line coverage and branch coverage.
-- Coverage gate (forced by the main workflow): line coverage ≥ 80% and branch coverage ≥ 70% on core modules; small tools may relax, but key logic must be covered and the relaxation reason must be written into the comprehensive test report.
+- Coverage gate values are in Stage 5 of `SKILL.md`; when relaxing for a small tool, the reason must be written into the comprehensive test report.
 
 ### 2. Lightweight integration test
 
@@ -38,7 +40,7 @@ Proceed in five layers, each with a different purpose, together satisfying "smal
 
 ### 3.1 Control value-flow-back specialty (Stage 4 must write, Stage 5 must run)
 
-Picking the right control doesn't mean it can take input. Extract "select → state update → display refresh" into a pure logic module independent of platform APIs, and write behavior-level cases for each control family, at least covering:
+Corresponds to Stage 4 "Value-flow-back discipline" in SKILL.md. Extract "select → state update → display refresh" into a pure logic module independent of platform APIs, and write behavior-level cases for each control family, at least covering:
 
 | Must assert | What it exposes when failing |
 |-------------|------------------------------|
@@ -49,29 +51,25 @@ Picking the right control doesn't mean it can take input. Extract "select → st
 | Invalid indexes / out-of-range values don't write dirty data | Validation fails, wrong data stored |
 | Everything from control values passes business validation and stores (end-to-end) | The data chain breaks at the last link |
 
-**Forbidden**: using only static assertions (counting tags, checking placeholders, reading event-binding names) in place of behavior-level cases, or leaving such interaction defects for UAT to find. Static walkthroughs are supplementary, never a standalone pass basis. System-layer cases must explicitly assert "the displayed value changes after selection," and the comprehensive test report lists this result separately.
+System-layer cases must explicitly assert "the displayed value changes after selection," and the comprehensive test report lists this result separately.
 
 ### 3.2 Runtime-channel click-through specialty (Stage 4 must do, Stage 5 must run)
 
-A control can render in code and pass pure-logic cases yet still not be clickable — because the **target runtime channel** doesn't implement the component's interaction. System tests must include one "click-through in the channel the user actually uses":
+Corresponds to Stage 4 "Runtime-channel discipline" in SKILL.md; templates for the two check tables are in `references/ui-control-selection.md`. System tests must include one "click-through in the channel the user actually uses." The items below are **channel-specific** checks (display / save / echo assertions for value flow-back are in §3.1 and not repeated here):
 
 | Must confirm | What it exposes when failing |
 |--------------|------------------------------|
 | The channel capability check table is produced, stating per control whether interaction is supported and the basis | Selection rests on assumptions; rework is inevitable |
 | Opening each structured control in that channel pops up selectable options | The control is there but unresponsive; the user judges "unusable" |
-| After selecting, the UI shows the value immediately; closing the panel and reopening keeps it | The value didn't flow back; the user repeats the operation |
-| After saving, re-entering reads the correct value | The data chain breaks at the store |
-| Editing an existing record echoes original values | The edit page is blank or shows internal codes |
 | The window stays responsive while a long task runs (no freeze; progress or cancel) | The user thinks it is broken and retries; copy changes won't fix it |
 | Both first-time permission denied and allowed paths were walked | Fails on first real-device use / can't save files |
 | Credentials / login state still work after restart (if persistence is promised) | The user re-enters every time; the feature effectively doesn't exist |
 | System-command output verified against a real sample in the target language / encoding | CJK wide characters / column alignment misparse |
-
-**Forbidden**: using static assertions (counting tags, checking binding names) or pure-logic cases in place of in-channel click-through; when a channel genuinely can't be verified, state "unverifiable" and where to verify in the report and delivery notes — never assume it works.
+| When a channel genuinely can't be verified, the report and delivery notes state "unverifiable" and which channel to verify in | An unverified channel is assumed usable |
 
 ### 3.3 Real-channel smoke specialty (required before UAT in Stage 5; evidence must be on disk)
 
-Unit tests, pure-logic cases, and mocks all passing **do not prove the software works on the user's side**. Every user-visible main flow must run once in the **real target environment** (real device / OS, real network and account, real file picker and permission prompts, real keychain / credentials, real system commands), with the raw output kept (command stdout/stderr, logs, screenshot or screen-recording paths).
+Corresponds to Stage 5 "Real-channel smoke discipline" in SKILL.md. Every user-visible main flow runs once in the **real target environment** (real device / OS, real network and account, real file picker and permission prompts, real keychain / credentials, real system commands), with the raw output kept (command stdout/stderr, logs, screenshot or screen-recording paths).
 
 | Must confirm | What it exposes when failing |
 |--------------|------------------------------|
@@ -87,8 +85,6 @@ Unit tests, pure-logic cases, and mocks all passing **do not prove the software 
 |----------|-----------|-----------------|-------------------|----------------------------------------------|---------------|-------------------|--------|
 | SM-001 | Connect to the share and list files | Real device + real account | No | macOS 15.2 / zh-CN / arm64 | 3 shares listed, names correct | evidence/sm-001.log | pass |
 | SM-002 | Upload / download a large file | Real device + real network | No | same as above | (not executed) | — | unverified |
-
-**Forbidden**: using mocks, hand-written samples, fake processes / fake filesystems in place of real dependencies as the sole passing basis for a main flow; real output must come from a real run, never simulated with sample data. **When the real environment is unavailable** (no real device, device, account or network), mark it "unverified", never write "pass", and never give an overall conclusion of "tests passed / releasable"; tell the user gently and in plain everyday language as Stage 5 requires (no "smoke test / channel / mock" jargon).
 
 ### 4. Regression test
 
@@ -227,7 +223,7 @@ Used at the end of Stage 5, fed back to the user. Must include these metrics:
 - User feedback:
 ```
 
-**Gate**: real-channel smoke all passes with raw evidence on disk (any unverified item means you may not claim tests passed — the conclusion may only say "unverified"), all critical-path cases pass, coverage meets the gate (core modules line ≥ 80% / branch ≥ 70%; small-tool relaxation needs a stated reason), Must requirements verification coverage is 100% (those lacking evidence have been moved out of scope and the user told), UAT reaches agreement, no blocking/severe residual defects — then enter Stage 6.
+**Report gate**: follow the Stage 5 confirmation gate in SKILL.md; every number in the report must come from an actual run; when any "unverified" item exists the conclusion may only say "unverified", never "pass / releasable"; coverage relaxation must state its reason in the report.
 
 ## Comprehensive test report filled example
 
