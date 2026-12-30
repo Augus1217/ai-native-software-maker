@@ -57,13 +57,21 @@ If neither "cost" nor "benefit" can be filled in → very likely a fake need; go
 
 ## Requirements Traceability Matrix (RTM)
 
-Keeps every requirement traceable: who raised it, which scenario, what value. Prevents requirements from appearing out of nowhere or drifting midway.
+Keeps every requirement traceable — and keeps the **verification conclusion truthful**: who raised it, which scenario, what value, and **which executable piece of evidence verifies it**. Prevents requirements from appearing out of nowhere, drifting midway, or having "not built" written as "verified."
 
 ```
-| ID  | Requirement description | Source | Source scenario | Business value | Priority |
-|-----|-------------------------|--------|-----------------|----------------|----------|
-| R1  | As a ...                | Manager| Daily reconcile | Save 2 hours   | Must     |
+| ID  | Requirement description | Source | Source scenario | Business value | Priority | Verification method | Verification status | Evidence location |
+|-----|-------------------------|--------|-----------------|----------------|----------|---------------------|---------------------|-------------------|
+| R1  | As a ...                | Manager| Daily reconcile | Save 2 hours   | Must     | TC-012 / SM-003     | verified            | tests/daily.test.js (TC-012) |
 ```
+
+**Authenticity requirements (mandatory)**:
+
+- "Verification method" may only contain **locatable executable evidence**: a case ID (TC-xxx), a real-channel smoke ID (SM-xxx), or a UAT item number (UAT-xx); "Evidence location" must point to a real existing file path + case ID/line.
+- **Forbidden**: phrases that cannot be located to a concrete item — "smoke-verified", "logic code", "manually reviewed", "implemented", "self-tested". Any test file name or case ID cited **must actually exist**; check them item by item before Stage 5 ends.
+- "Verification status" is one of three: verified / unverified / not applicable. Anything not meeting the evidence requirement above is "unverified" — never "verified."
+- Every Must requirement needs at least one **passing** executable case or real-channel smoke record; if that cannot be done, it must be moved out of this round's scope in Stage 4 or Stage 5, changed to "won't do this round," and the user told (update the Requirements Confirmation Sheet). **Never leave it in the requirement list as delivered.**
+- The comprehensive test report must state "Must requirements verification coverage = verified Must requirements / total Must requirements", required to be **100%**, and list three separate lists: verified / unverified / moved out of scope (see `test-case-template.md`).
 
 ## Requirement priority (MoSCoW)
 

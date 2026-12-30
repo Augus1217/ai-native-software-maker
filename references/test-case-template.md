@@ -62,8 +62,33 @@ A control can render in code and pass pure-logic cases yet still not be clickabl
 | After selecting, the UI shows the value immediately; closing the panel and reopening keeps it | The value didn't flow back; the user repeats the operation |
 | After saving, re-entering reads the correct value | The data chain breaks at the store |
 | Editing an existing record echoes original values | The edit page is blank or shows internal codes |
+| The window stays responsive while a long task runs (no freeze; progress or cancel) | The user thinks it is broken and retries; copy changes won't fix it |
+| Both first-time permission denied and allowed paths were walked | Fails on first real-device use / can't save files |
+| Credentials / login state still work after restart (if persistence is promised) | The user re-enters every time; the feature effectively doesn't exist |
+| System-command output verified against a real sample in the target language / encoding | CJK wide characters / column alignment misparse |
 
 **Forbidden**: using static assertions (counting tags, checking binding names) or pure-logic cases in place of in-channel click-through; when a channel genuinely can't be verified, state "unverifiable" and where to verify in the report and delivery notes — never assume it works.
+
+### 3.3 Real-channel smoke specialty (required before UAT in Stage 5; evidence must be on disk)
+
+Unit tests, pure-logic cases, and mocks all passing **do not prove the software works on the user's side**. Every user-visible main flow must run once in the **real target environment** (real device / OS, real network and account, real file picker and permission prompts, real keychain / credentials, real system commands), with the raw output kept (command stdout/stderr, logs, screenshot or screen-recording paths).
+
+| Must confirm | What it exposes when failing |
+|--------------|------------------------------|
+| Every user-visible main flow has a smoke record (SM-xxx) stating the flow and real dependency | Only the mockable parts were tested; nobody walked the real chain |
+| The flow ran through the real channel, not a fake process / fake filesystem / hand-written sample | Unit tests are green but parsing the real output fails |
+| Raw evidence is on disk (stdout/stderr, log, screenshot or screen-recording path) | Cannot be re-checked; can't tell "not fixed" from "wrong build" |
+| Status is stated truthfully as pass / fail / unverified; unverified is never written as pass | An unverified item is delivered as passed; the user hits the same problem repeatedly |
+| Target environment recorded: OS version, language / locale, architecture | CJK wide-character and column-alignment differences can't reproduce in the test environment |
+
+**Smoke record table (written to disk with the comprehensive test report)**:
+
+| Smoke ID | Main flow | Real dependency | Mock substituted? | Target environment (version / locale / arch) | Actual result | Raw evidence path | Status |
+|----------|-----------|-----------------|-------------------|----------------------------------------------|---------------|-------------------|--------|
+| SM-001 | Connect to the share and list files | Real device + real account | No | macOS 15.2 / zh-CN / arm64 | 3 shares listed, names correct | evidence/sm-001.log | pass |
+| SM-002 | Upload / download a large file | Real device + real network | No | same as above | (not executed) | — | unverified |
+
+**Forbidden**: using mocks, hand-written samples, fake processes / fake filesystems in place of real dependencies as the sole passing basis for a main flow; real output must come from a real run, never simulated with sample data. **When the real environment is unavailable** (no real device, device, account or network), mark it "unverified", never write "pass", and never give an overall conclusion of "tests passed / releasable"; tell the user gently and in plain everyday language as Stage 5 requires (no "smoke test / channel / mock" jargon).
 
 ### 4. Regression test
 
@@ -126,12 +151,19 @@ One table per case, covering: happy path, boundary value, invalid input, key bus
 | Field | Content |
 |-------|---------|
 | ID | BUG-001 |
-| Related case | TC-001 |
+| Source | self-test / real-channel smoke / UAT (UAT-reported defects are numbered separately, never mixed with self-test) |
+| Related case | TC-001 / SM-001 |
+| Found version | v1.0.0 (build number / time) |
 | Severity | blocking / severe / minor / suggestion |
-| Symptom | reproduction steps + actual result |
+| Symptom | reproduction steps + actual result (keep the user's own words and the raw error; do not rewrite) |
 | Expected | what it should be |
-| Root cause | (fill after locating) |
-| Status | to-fix / fixed / verified |
+| Root cause | (fill after locating: channel layer / display layer / business data layer) |
+| Fix version | v1.0.1 (build number / time) |
+| Re-test version | v1.0.1 (build number / time) |
+| Re-test evidence | regression case ID + smoke ID / click-through record |
+| Status | to-fix / fixed (awaiting re-test) / verified / not fixed (reproduced) |
+
+**Closing rule**: changing the status to "verified" requires the fix version, re-test version, and re-test evidence all filled in. **The same symptom appearing a second time (including still reproducing in UAT re-test) is always marked "not fixed (reproduced)" — never close it by only changing the surface symptom.** After two ineffective fixes in a row, check the runtime-channel / runtime-constraint check table for the root cause before changing code again. When the user says "it's still the old problem," first compare the found version with the re-test version to rule out "holding an old build."
 
 ## Comprehensive test report template
 
@@ -141,9 +173,12 @@ Used at the end of Stage 5, fed back to the user. Must include these metrics:
 # Comprehensive test report
 
 ## 1. Version & scope
-- Version / iteration:
+- Version / build number:
+- Deliverable filename / source hash or commit:
+- Build time:
 - Test scope (functions covered this round):
-- Test environment:
+- Test environment (what the real environment and the simulated environment each covered):
+- Target environment: OS version / locale / architecture
 
 ## 2. Metrics overview
 | Metric | Value | Gate/target | Conclusion |
@@ -154,10 +189,20 @@ Used at the end of Stage 5, fed back to the user. Must include these metrics:
 | Integration pass rate | __% | 100% | pass/fail |
 | System case pass rate | __% | ≥ 95% | pass/fail |
 | Regression pass rate | __% | 100% | pass/fail |
+| Real-channel smoke pass rate / unverified items | __% / __ items | 100% and 0 unverified | pass/fail |
+| Must requirements verification coverage | __% | 100% | met/not met |
 | UAT result | pass/conditional/fail | pass | pass/fail |
 | Defects: total / fixed / residual | __ / __ / __ | no blocking/severe residual | met/not met |
 
-## 3. Defect statistics
+## 3. Requirement verification (Must requirements)
+- Verified (each with case / smoke ID and evidence location):
+  | Requirement ID | Verification method (TC / SM / UAT) | Evidence location |
+  |----------------|-------------------------------------|-------------------|
+  | R1 | SM-001 / TC-012 | evidence/sm-001.log |
+- Unverified: __ items (state the reason for each; if any unverified item exists the test conclusion must not say "pass")
+- Moved out of this round's scope: __ items (state the reason and when the user was told)
+
+## 4. Defect statistics
 | Severity | Count | Fixed | Residual | Note |
 |----------|-------|-------|----------|------|
 | Blocking | | | | |
@@ -165,15 +210,15 @@ Used at the end of Stage 5, fed back to the user. Must include these metrics:
 | Minor | | | | |
 | Suggestion | | | | |
 
-## 4. Residual issues & risks
+## 5. Residual issues & risks
 - Issue 1: impact + workaround
 - ...
 
-## 5. Conclusion & release recommendation
-- Conclusion: releasable / conditionally releasable / not releasable
+## 6. Conclusion & release recommendation
+- Conclusion: releasable / conditionally releasable / not releasable / unverified (usability not yet confirmed)
 - Recommendation: next action
 
-## 6. User acceptance (UAT)
+## 7. User acceptance (UAT)
 - Reviewer / background tier (technical / non-technical):
 - Checklist version used:
 - Conclusion: pass / conditional pass / fail
@@ -182,7 +227,7 @@ Used at the end of Stage 5, fed back to the user. Must include these metrics:
 - User feedback:
 ```
 
-**Gate**: all critical-path cases pass, coverage meets the gate (core modules line ≥ 80% / branch ≥ 70%; small-tool relaxation needs a stated reason), UAT reaches agreement, no blocking/severe residual defects — then enter Stage 6.
+**Gate**: real-channel smoke all passes with raw evidence on disk (any unverified item means you may not claim tests passed — the conclusion may only say "unverified"), all critical-path cases pass, coverage meets the gate (core modules line ≥ 80% / branch ≥ 70%; small-tool relaxation needs a stated reason), Must requirements verification coverage is 100% (those lacking evidence have been moved out of scope and the user told), UAT reaches agreement, no blocking/severe residual defects — then enter Stage 6.
 
 ## Comprehensive test report filled example
 
@@ -192,9 +237,12 @@ The following is a filled example with fake data, showing what the complete outp
 # Comprehensive test report
 
 ## 1. Version & scope
-- Version / iteration: v0.2 (second small version)
+- Version / build number: v0.2 (second small version / build 20261218-02)
+- Deliverable filename / source hash or commit: daily-report-v0.2.zip / a1b2c3d
+- Build time: 2026-12-18 10:20
 - Test scope: daily summary, cross-store merge, Excel export, exception alerts
-- Test environment: local dev environment + one store's real-data trial run
+- Test environment: local dev environment (simulated: unit / integration cases) + one store's real data and real device (real-channel smoke)
+- Target environment: macOS 15.2 / zh-CN / arm64
 
 ## 2. Metrics overview
 | Metric | Value | Gate/target | Conclusion |
@@ -205,10 +253,21 @@ The following is a filled example with fake data, showing what the complete outp
 | Integration pass rate | 100% | 100% | pass |
 | System case pass rate | 96.7% | ≥ 95% | pass |
 | Regression pass rate | 100% | 100% | pass |
+| Real-channel smoke pass rate / unverified items | 100% / 0 items | 100% and 0 unverified | pass |
+| Must requirements verification coverage | 100% | 100% | met |
 | UAT result | pass | pass | pass |
 | Defects: total / fixed / residual | 7 / 6 / 1 | no blocking/severe residual | met |
 
-## 3. Defect statistics
+## 3. Requirement verification (Must requirements)
+- Verified:
+  | Requirement ID | Verification method (TC / SM / UAT) | Evidence location |
+  |----------------|-------------------------------------|-------------------|
+  | R1 daily auto-summary | TC-012 / SM-001 | evidence/sm-001.log |
+  | R2 cross-store merge | TC-020 / SM-002 | evidence/sm-002.log |
+- Unverified: 0 items
+- Moved out of this round's scope: 0 items
+
+## 4. Defect statistics
 | Severity | Count | Fixed | Residual | Note |
 |----------|-------|-------|----------|------|
 | Blocking | 0 | 0 | 0 | — |
@@ -216,14 +275,14 @@ The following is a filled example with fake data, showing what the complete outp
 | Minor | 4 | 3 | 1 | residual: cross-month report generated after 23:00 on the last day of a month occasionally hits a boundary issue |
 | Suggestion | 1 | 1 | 0 | date-picker interaction polish |
 
-## 4. Residual issues & risks
+## 5. Residual issues & risks
 - Issue 1 (minor): month-end boundary occasionally picks the wrong month. Impact: only when auto-generating late at month-end. Workaround: manual re-check once this month-end, fix next version.
 
-## 5. Conclusion & release recommendation
+## 6. Conclusion & release recommendation
 - Conclusion: releasable
 - Recommendation: v0.2 is releasable now; the residual minor defect goes into next version's fix list.
 
-## 6. User acceptance (UAT)
+## 7. User acceptance (UAT)
 - Reviewer: store manager
 - Conclusion: pass
 - User feedback: saves about 1.5 hours vs manual reconciliation; would like a weekly report added.

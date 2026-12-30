@@ -31,13 +31,27 @@ The requester and the end user are usually not software professionals: they can'
 
 **The rule**: whether a control is usable depends on whether the **runtime channel the user actually uses** implements its interaction — not on whether the platform docs list the control. "The native platform has this control" and "the channel on the user's side can click it" are two different things.
 
-**Check table (produce before coding, write to disk with the code)**:
+**The check table comes in two parts — produce them before coding and write them to disk with the code.** Checking "can the control be clicked" is not enough: runtime constraints (threading, permissions, signing, system-command output, dependency versions) also make a feature fail again and again on the user's side.
 
-| Control / component | Target channel | Supports interaction? | Basis | Alternative |
-|---------------------|----------------|------------------------|-------|-------------|
-| Date / time picker | In-app preview (H5 transpile) | No | The transpiler gives picker a hard-coded "no H5 interaction support" notice | Build an option panel from basic components |
-| List / button / mask | In-app preview (H5 transpile) | Yes | Clicked through and verified in that channel | — |
-| Same as above | WeChat DevTools / real device | Yes | Native runtime | — |
+**Table A: Control interaction table**
+
+| Control / component | Target channel | Supports interaction? | Basis | Verification method (measured / raw sample / unverified) | Alternative |
+|---------------------|----------------|------------------------|-------|----------------------------------------------------------|-------------|
+| Date / time picker | In-app preview (H5 transpile) | No | The transpiler gives picker a hard-coded "no H5 interaction support" notice | Raw sample (transpiler source) | Build an option panel from basic components |
+| List / button / mask | In-app preview (H5 transpile) | Yes | Clicked through and verified in that channel | Measured | — |
+| Same as above | WeChat DevTools / real device | Yes | Native runtime | Measured | — |
+
+**Table B: Runtime-constraint table (five fixed categories, each must have a conclusion)**
+
+| Category | What to check | Actual result in the target environment | Basis / raw sample | Verification method (measured / raw sample / unverified) |
+|----------|---------------|------------------------------------------|--------------------|-----------------------------------------------------------|
+| Threading & blocking model | Whether long tasks (network / disk / large files / compression / parsing) run synchronously on the UI thread; whether the UI stays responsive during the task, with progress or cancel | ... | Measured (is the UI frozen after clicking) | Measured |
+| Permissions & system resources | Security-scoped access for file pickers (e.g. macOS security-scoped), both first-time permission denied and allowed paths, keychain or credentials, album / microphone / network permissions, `Info.plist` / entitlements declarations | ... | Measured (walk both permission paths) | Measured |
+| Signing & distribution | Whether signed (unsigned / ad-hoc / developer certificate), sandbox, Gatekeeper blocking, whether keychain credentials remain readable after re-signing or repackaging | ... | Measured | Measured |
+| Real output of external commands or system APIs | **Capture the real output verbatim** in the target system language and encoding (CJK wide characters, column alignment, multi-space, line breaks); write the parser against this real sample and keep the sample file | ... | evidence/cmd-sample.txt | Raw sample |
+| Dependency reachability & target-environment version matrix | Whether dependencies are reachable on the target machine (network, system commands, runtime versions), OS version and architecture, language / locale | ... | Measured | Measured |
+
+**Conclusion requirement**: the conclusion must **not stop at "the platform's native controls are all supported, so there is no gap"**. Give conclusions for both Table A and Table B and **attach at least one real command output or measured record**; platform docs alone or a clean compile is not a completed check.
 
 **When the channel doesn't support it**: prefer building it from basic components (`view` + `bindtap` + `wx:for` + selected-state styling), not swapping among sibling control forms (date → time → selector). Changing form doesn't change channel capability; it only drags the same symptom into a second and third rework.
 
@@ -45,7 +59,9 @@ The requester and the end user are usually not software professionals: they can'
 
 **Click-through discipline**: before delivery, click through each control in the target channel — open → select → display immediately → save → echo on edit. **All-green static assertions and all-green pure-logic cases do not equal interactive.**
 
-**When it can't be verified**: state "this channel is unverifiable; verify in channel X"; never assume it works.
+**When it can't be verified**: state "this channel is unverifiable; verify in channel X"; never assume it works. Runtime constraints that were not verified are also marked "unverified" and follow the Stage 5 real-channel smoke gate — **never written as pass**.
+
+**Why runtime constraints must be listed separately (from a real rework record)**: in a desktop-client project the check table only said "native controls are all supported, system commands exist" and concluded "no channel gap." Yet every real failure was a runtime one — a long system command called synchronously on the main thread froze the UI; `smbutil view`'s aligned output under a Chinese locale glued an extra word into the share name; credentials were unreadable from the keychain after re-signing; the file picker never handled security-scoped access. None of these is "picked the wrong control" — they are runtime constraints that were never checked or run in the real channel.
 
 ## Anti-pattern list (any occurrence counts as a defect)
 
@@ -61,6 +77,9 @@ The requester and the end user are usually not software professionals: they can'
 10. The control renders but the value doesn't flow back: only the data model is updated without rebuilding the loop-rendered display array, or a format-requiring native control gets an empty initial value, so the UI shows nothing after selection and reopens to blank. The user says "can't enter it," while automated tests that only count controls pass green. **The root cause of the first UAT rework.**
 11. Treating "swap the control form" as fixing an interaction failure: date not clickable → switch to time → then selector, spinning within sibling controls without checking whether the target channel supports the component's interaction. **The root cause of the third rework.**
 12. Only verifying in code and tests, never clicking once in the channel the user actually uses; or, when a channel genuinely can't be verified, assuming it works at delivery anyway.
+13. Calling a long-running system command or big file read/write synchronously on the UI thread, freezing the UI or leaving it spinning, then treating it as "the UI isn't polished yet" and rewriting copy.
+14. Parsing system-command output against a hand-written sample, never capturing a real sample in the target language / encoding (CJK wide characters, multi-space, column alignment glue extra columns into fields — invisible in the sample).
+15. Two copies of the same deliverable (build-script artifact + hand-copied signed version) with no version visible in the app, so nobody can tell which build the user has; key errors rewritten into business phrasing or swallowed by empty catch, leaving no raw error to diagnose.
 
 ## Control value-flow-back: the loop from selection to store (Stage 4 required, Stage 5 must verify)
 
@@ -107,6 +126,11 @@ The requester and the end user are usually not software professionals: they can'
 - [ ] A runtime-channel capability check table is produced: target channel, whether each structured control supports interaction, basis, alternative
 - [ ] Channel-unsupported controls are built from basic components, not swapped into sibling control forms
 - [ ] Every control has been clicked through in the target channel (open → select → display → save → echo on edit) and the result recorded
+- [ ] The runtime-constraint table is produced: threading & blocking, permissions & system resources, signing & distribution, real system-command output, dependency & version matrix — all five have conclusions
+- [ ] Long tasks do not run synchronously on the UI thread; the UI stays responsive while they run (progress or cancel)
+- [ ] Both permission-denied and permission-allowed paths were walked; credentials / login state still work after reopening or repackaging (if persistence is promised)
+- [ ] Real system-command output was captured in the target language / encoding and the parser was written against that sample, not a hand-written one
+- [ ] The check-table conclusion attaches at least one real command output or measured record, not just "the native controls are all supported"
 
 ## Connection to the six stages
 
@@ -114,7 +138,7 @@ The requester and the end user are usually not software professionals: they can'
 |-------|--------|
 | 1 Requirements | Record the user persona; **rewrite control and format claims in the user's words into business semantics**, record stripped items (implementation-claim stripping record); the requirement list contains no control names |
 | 3 Process optimization | Write the persona into an **interaction-constraint list** and confirm it with the TO-BE; don't write unverifiable phrases like "make the UI simple" |
-| 4 Coding | First do the runtime-channel capability check and write the check table to disk, then choose controls per this guide and go through the self-check list; upstream control names are not a basis for selection; verify the "select → display → save" loop and extract it into testable pure logic; click through each control in the target channel; control choice doesn't need user approval, business rules still need confirmation |
+| 4 Coding | First do the runtime-channel capability check and write both tables to disk (control interaction + runtime constraints), then choose controls per this guide and go through the self-check list; upstream control names are not a basis for selection; verify the "select → display → save" loop and extract it into testable pure logic; click through each control in the target channel; control choice doesn't need user approval, business rules still need confirmation |
 | 5 Software testing | System tests add a "non-technical usability walkthrough," done in the channel the user actually uses; verify each control: select → UI updates immediately → reopen doesn't lose → edit echoes → save to store; behavior-level cases required, static assertions don't pass; UAT uses two sets of criteria by technical background (technical reviewers get root causes, non-technical reviewers only check whether it's clickable) |
 | 6 Publish & deliver | The usage guide describes operations step by step, not control terminology; smoke verification includes "the main flow completes with no jargon" |
 

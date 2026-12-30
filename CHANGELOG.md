@@ -5,6 +5,25 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.0] - 2026-12-30
+
+Hardening the "done" gates after a real UAT failure loop: the software passed unit tests while real-usage bugs kept coming back. Four changes make "passed" mean something that can be verified, and three of them hinge on honesty toward non-technical users.
+
+### Added
+
+- **Real-channel smoke gate (S-07).** Unit tests, pure-logic cases and mocks passing does not prove the software works on the user's side. Before UAT, every user-visible main flow must run once in the **real target environment** (real device / OS, network and account, file picker and permission prompts, keychain or credentials, system commands) with raw output kept as evidence. Mocks and hand-written samples are supplementary only. New `references/test-case-template.md` §3.3 with the SM-xxx smoke record table.
+- **Honesty principle.** When the real environment is unavailable (no real device, device, account or network), it is forbidden to mark the item "pass" or to conclude "tests passed / releasable." Mark it **unverified** and tell the user gently in plain everyday language (no "smoke test / channel / mock / case" jargon), explaining how they can check it and what you will do if it fails. User acceptance of risk may be recorded, but the conclusion stays "unverified."
+- **Traceability authenticity (S-08).** The requirements traceability matrix gains verification method / verification status / evidence location columns. Only locatable evidence is allowed (case ID, smoke ID, UAT item); "smoke-verified", "logic code", "manually reviewed" are forbidden and every cited test file or case ID must exist. Every Must requirement needs a passing executable case or real-channel smoke record; otherwise it is moved out of scope and the user told. Must-requirement verification coverage must be **100%**, reported as verified / unverified / moved-out lists. Defect records gain found / fix / re-test version and source, plus a closing rule: the same symptom a second time is marked "not fixed (reproduced)" and cannot be closed by changing only the surface symptom.
+- **Runtime-constraint check table (S-09).** `references/ui-control-selection.md` now requires two tables: the control interaction table plus a runtime-constraint table covering five fixed categories — threading and blocking model, permissions and system resources, signing and distribution, real output of external commands or system APIs (raw sample in the target language and encoding), and dependency reachability plus target-environment version matrix. Conclusions must not stop at "native controls are all supported" and must attach a measured record or raw sample. New anti-patterns 13–15 and self-check items; §3.2 gains runtime click-through rows (responsive UI during long tasks, permission denied/allowed paths, credentials after restart, real command output).
+- **Artifact version chain & diagnostics (S-10).** `references/release-checklist.md` adds a "version & artifact consistency" section: version number agrees in all agreed places, one build script produces the only delivery package and signs it automatically (no hand-copied signed copy), version and build time visible in the app or package, key failures keep the raw error (secrets redacted) in a log or copyable diagnostics, no swallowed errors. The usage guide gains "how to confirm which version you have" and "where the log is"; the test report §1 records version, build number, deliverable filename/hash and build time. Stage 6 gate blocks delivery if any of the three is missing.
+- **Frontmatter adapted for the app display name (the interim 1.0.4.1 change submitted to the Xiaohuanxiong OPC contest).** `SKILL.md` frontmatter now uses `name_zh`, `name_en` and `displayName` (the field the app actually reads for the Chinese name); the previously added top-level `display_name`, `display_name_zh`, `display_name_en` are removed to avoid confusion. The `metadata:` block is unchanged (`display_name` / `display_description` still drive Doubao's display, and `description` remains Chinese).
+
+### Changed
+
+- `SKILL.md` Stage 4 gate, Stage 5 gate and Stage 6 gate updated for the above; the three Chinese prompts, three English prompts and the expert agent prompt carry the same rules (iron rules 12–15 added).
+- Chinese and English `README.md`, the Chinese source package and the GitHub repository mirror are kept in sync.
+- `version` in `SKILL.md` frontmatter bumped to **1.1.0**.
+
 ## [1.0.4] - 2026-12-19
 
 ### Fixed

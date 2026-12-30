@@ -26,7 +26,11 @@ Turns a vague "I want to build X" or "my current process is a pain" into working
 - Audience-specific interview strategies + a user persona that carries all the way to implementation: children, teenagers, non-technical adults, the elderly
 - Control-selection discipline for non-technical users: pick the right native control or combination in the first version, don't make users hand-type structured data, don't expect users to name controls
 - Value-flow-back discipline: valid initial values, display refreshes on selection, edit echoes original values, defaults don't fake a selected value; extracted into a pure logic module verified with behavior-level cases, not static assertions or waiting for user feedback
-- Runtime-channel discipline: first check which control interactions the channel the user actually uses supports, then choose controls; build from basic components when the channel doesn't support them, don't keep swapping among sibling control forms; actually click through each control in that channel before delivery and write a "channel capability check table" to disk (with three-layer root causes and the discriminating signal)
+- Runtime-channel discipline: first check which control interactions the channel the user actually uses supports, then choose controls; build from basic components when the channel doesn't support them, don't keep swapping among sibling control forms; actually click through each control in that channel before delivery and write **two check tables** to disk — the control interaction table plus the **runtime-constraint table** (threading & blocking, permissions & system resources, signing & distribution, real system-command output, dependency & version matrix), with a measured record or raw sample attached
+- Real-channel smoke gate: all-green unit tests and mocks don't count as tested; every user-visible main flow must run once in the real environment with raw output kept; when the real environment is unavailable, mark it "unverified", never claim tests passed or releasable, and tell the user gently in plain language
+- Honesty principle: never present something unverified as "tested"; no "smoke test / channel / mock" jargon for non-technical users — just "I can't verify this one for you and can't promise it will work; here is how you can check"
+- Traceability authenticity: every Must requirement in the traceability matrix points to a real existing case ID / smoke ID / UAT item and evidence location; verification coverage must be 100%; items without evidence are moved out of scope and the user is told
+- Artifact version chain & diagnostics: version number agrees everywhere, one build script produces and auto-signs the one and only delivery package, version and build time visible in the app or package, key failures keep the raw error (secrets redacted) in a log — no swallowed errors, no rewritten originals
 - UAT tiered by technical background: technical users get root causes for repeat defects (symptom / cause / impact / regression evidence); non-technical users only check "everything is clickable and the flow completes," with no technical concepts like static version or cloud hosting used to explain or trade for a pass
 - Requirements written in business semantics only: Stage 1 rewrites implementation claims like "text box" or "fill in this format" into business semantics, records the original wording and the reason into an "implementation-claim stripping record," and leaves the control form to Stage 4 for the AI to decide
 - AI-native process optimization principles and anti-patterns
@@ -44,8 +48,8 @@ AI-Native-Software-Maker/
 │   ├── interview-design.md      # Interview design, fake-requirement identification, implementation-claim rewriting
 │   ├── requirement-mining.md    # Questioning toolkit and output templates
 │   ├── ai-native-principles.md  # AI-native process optimization principles
-│   ├── ui-control-selection.md  # Control selection, value-flow-back, runtime-channel check, anti-patterns, coding self-check list
-│   ├── test-case-template.md    # Test cases (incl. channel click-through specialty), tiered UAT checklist, defect record template
+│   ├── ui-control-selection.md  # Control selection, value-flow-back, runtime-channel check (control interaction + runtime constraints), anti-patterns, coding self-check list
+│   ├── test-case-template.md    # Test cases (incl. channel click-through and real-channel smoke specialties), tiered UAT checklist, defect record template
 │   └── release-checklist.md     # Release checklist and delivery doc pack template
 ├── prompts/
 │   ├── doubao-prompt.md         # Chat-environment edition — for Doubao's "New Chat" mode (新对话) / agents without skill upload (the "New Work Task" mode can upload the skill, see Method 2)
@@ -62,7 +66,7 @@ AI-Native-Software-Maker/
 | 2. Current process | Restore the AS-IS | Current process + pain-point list |
 | 3. AI-native optimization | Design the TO-BE process | New process + human-AI division + interaction-constraint list |
 | 4. Code & test cases | Implement + write tests in sync + control & value-flow-back self-check + runtime-channel check and click-through | Code + test cases + channel check table |
-| 5. Software testing | Auto-run tests + coverage gate + value-flow-back verification + channel click-through + tiered UAT + defect loop | Comprehensive test report (metrics + root causes) |
+| 5. Software testing | Auto-run tests + real-channel smoke + coverage gate + value-flow-back verification + channel click-through + tiered UAT + defect loop | Comprehensive test report (metrics + smoke evidence + root causes) |
 | 6. Publish & deliver | Local delivery (default) / deployment / online app | Release artifact + delivery doc pack (on disk) |
 
 ## Compatibility & triggers
@@ -175,7 +179,7 @@ git push -u origin main
 
 ## Changelog
 
-Current version: **v1.0.4**. See [CHANGELOG.md](CHANGELOG.md) for what each release contains.
+Current version: **v1.1.0**. See [CHANGELOG.md](CHANGELOG.md) for what each release contains.
 
 ## License
 
