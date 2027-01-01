@@ -3,10 +3,15 @@ name: ai-native-software-maker
 name_zh: AI原生软件设计师
 name_en: AI-Native Software Designer
 displayName: AI原生软件设计师
-version: 1.3.0
+display_name: AI原生软件设计师
+display_name_en: AI-Native Software Designer
+author: wzfjeff
+version: 1.3.1
 description: 端到端 AI 原生软件交付工作流。从用户场景挖掘真实需求，分析与用户讨论现有流程，把流程优化为 AI 原生形态，再据此编码并同步生成测试用例，完成基础通用软件测试，最后发布交付（默认本地运行并落盘交付文档包，需要在线链接时才发布为在线应用）。当用户描述业务/生活场景并想自动化或工具化、抱怨现有流程低效想改进、要求优化流程或让流程交给 AI 来做、或直接提出做一个小工具/小程序/内部系统/软件时使用。强调分阶段确认、AI 原生设计与测试发布闭环，禁止跳过需求与流程优化直接写代码；阶段 1 先把用户说的控件与格式主张转写成业务语义，默认按非专业使用者主动选对交互控件与组合方案；控件取值必须回流显示并通过行为级用例验证；阶段 4 先核对目标运行通道支持哪些控件交互并在该通道内实点，UAT 按验收人技术背景分两套口径（专业方要根因，非专业方只看能不能点通）。不适用于一次性数据处理脚本或存量系统的单点缺陷修复（见「适用场景与边界」）；小需求可走轻量模式，但验证底线不省。
 description_zh: 端到端 AI 原生软件交付工作流。从用户场景挖掘真实需求，分析与用户讨论现有流程，把流程优化为 AI 原生形态，再据此编码并同步生成测试用例，完成基础通用软件测试，最后发布交付（默认本地运行并落盘交付文档包，需要在线链接时才发布为在线应用）。当用户描述业务/生活场景并想自动化或工具化、抱怨现有流程低效想改进、要求优化流程或让流程交给 AI 来做、或直接提出做一个小工具/小程序/内部系统/软件时使用。强调分阶段确认、AI 原生设计与测试发布闭环，禁止跳过需求与流程优化直接写代码；阶段 1 先把用户说的控件与格式主张转写成业务语义，默认按非专业使用者主动选对交互控件与组合方案；控件取值必须回流显示并通过行为级用例验证；阶段 4 先核对目标运行通道支持哪些控件交互并在该通道内实点，UAT 按验收人技术背景分两套口径（专业方要根因，非专业方只看能不能点通）。不适用于一次性数据处理脚本或存量系统的单点缺陷修复（见「适用场景与边界」）；小需求可走轻量模式，但验证底线不省。
 description_en: End-to-end AI-native software delivery workflow with six gated stages, from requirement mining and AS-IS analysis to TO-BE redesign, coding with synchronized tests, testing, and release. Trigger when a user wants to automate a business or everyday scenario, complains about an inefficient process, asks to hand a process to AI, or requests a small tool, mini program, internal system, or software. Local execution with an on-disk delivery package is the default; publish online only for a requested shareable link. Enforce staged sign-off and never code before requirements are complete and the process is optimized. Stage 1 rewrites widget and format demands into business semantics and picks native controls for non-technical users; control values must flow back to the view and pass behavior-level tests. Not for one-off data scripts or single-point bug fixes (see "When to use and when not to"); small requests may take the lightweight mode without relaxing the verification floor.
+examples_zh: ["我想把某个业务/生活场景做成一个小工具，或者现在有个流程很繁琐想改进，你能带我一步步梳理需求、设计流程，最后做出能用的软件吗？", "我们团队有个流程又慢又容易出错，帮我重新设计一下，让 AI 处理重复部分、人保留判断环节。", "我不懂技术，只想给日常工作做个简单工具，别让我碰一堆专业术语，能做成我点点就行吗？"]
+examples_en: ["I want to turn a scenario into a small tool, or my current process is tedious and I want it improved. Can you walk me through clarifying needs, designing the process, and building working software?", "Our team has a manual process that is error-prone and slow. Help me redesign it so AI handles the repetitive parts and people keep the judgment calls.", "I'm not technical. I just want a simple tool for my daily work, and I don't want to deal with jargon. Can you build it so I only click, not configure?"]
 metadata:
   display_name: AI原生软件设计师
   display_description: 端到端 AI 原生软件交付六阶段工作流：需求挖掘、流程优化、编码、测试与发布，把业务或生活场景做成可用的小工具、内部系统或在线应用。

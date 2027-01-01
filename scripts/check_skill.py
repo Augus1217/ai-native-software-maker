@@ -208,6 +208,22 @@ def check_hygiene(paths):
     return problems
 
 
+def check_examples(fm, prefix, problems):
+    """examples_zh / examples_en are optional; when present they must be a
+    single-line list of 1-3 non-empty strings (the platform rejects a 4th)."""
+    for k in ("examples_zh", "examples_en"):
+        if k not in fm:
+            continue
+        try:
+            items = json.loads(fm[k])
+        except Exception:
+            problems.append(f"{prefix} {k} is not a single-line string list")
+            continue
+        if (not isinstance(items, list) or not (1 <= len(items) <= 3)
+                or not all(isinstance(x, str) and x.strip() for x in items)):
+            problems.append(f"{prefix} {k} must hold 1-3 non-empty strings")
+
+
 def main():
     ap = argparse.ArgumentParser(description="Self-check for ai-native-software-maker")
     ap.add_argument("--only", default="", help="'prompts' or a check id such as CHK-05")
@@ -237,19 +253,27 @@ def main():
     problems = []
     if not re.match(r"^\d+\.\d+\.\d+$", version):
         problems.append(f"EN version is not semver: {version!r}")
-    for k in ("name", "name_zh", "name_en", "displayName", "description",
-              "description_zh", "description_en", "metadata"):
+    for k in ("name", "name_zh", "name_en", "displayName", "display_name",
+                  "display_name_en", "author", "description",
+                  "description_zh", "description_en", "metadata"):
         if k not in en_fm:
             problems.append(f"EN missing field: {k}")
     d.append(f"EN version {version}")
+    check_examples(en_fm, "EN", problems)
+    if en_fm.get("display_name") and en_fm.get("name_zh") and en_fm["display_name"] != en_fm["name_zh"]:
+        problems.append("EN display_name != name_zh")
     if WORKSPACE:
         if zh_fm.get("version") != version:
             problems.append(f"ZH version {zh_fm.get('version')!r} != EN {version!r}")
-        for k in ("name", "name_zh", "name_en", "displayName", "description",
+        for k in ("name", "name_zh", "name_en", "displayName", "display_name",
+                  "display_name_en", "author", "description",
                   "description_zh", "description_en", "metadata"):
             if k not in zh_fm:
                 problems.append(f"ZH missing field: {k}")
         d.append(f"ZH version {zh_fm.get('version')}")
+        check_examples(zh_fm, "ZH", problems)
+        if zh_fm.get("display_name") and zh_fm.get("name_zh") and zh_fm["display_name"] != zh_fm["name_zh"]:
+            problems.append("ZH display_name != name_zh")
     add("CHK-01", "frontmatter fields and version", not problems,
         d or ["EN only"], problems)
 

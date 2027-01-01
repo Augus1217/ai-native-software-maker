@@ -5,6 +5,19 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.3.1] - 2027-01-01
+
+WorkBuddy marketplace metadata. No workflow or rule changes.
+
+### Added
+
+- **Marketplace frontmatter fields.** Both `SKILL.md` files now carry the top-level `display_name`, `display_name_en`, `author`, and `examples_zh` / `examples_en` (three items each) that the WorkBuddy open platform reads when publishing a skill. The platform only looks at these top-level keys and does not read `name_zh` / `displayName` / `metadata.display_name`, so the v1.3.0 upload was rejected with "missing display_name / display_name_en".
+- `scripts/check_skill.py` CHK-01 now requires `display_name`, `display_name_en`, and `author` in both frontmatters, confirms `display_name` / `display_name_en` match `name_zh` / `name_en`, and validates that `examples_zh` / `examples_en` are single-line lists of 1-3 non-empty strings.
+
+### Changed
+
+- `version` bumped to **1.3.1**.
+
 ## [1.3.0] - 2026-12-31
 
 Trigger boundaries, a lightweight fast path, a failure-pattern library, and a self-test baseline (S-01, S-03, S-04, S-05, S-06).
